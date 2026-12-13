@@ -43,9 +43,10 @@
   },
   "overrides": {
     "mocha": {
-      "glob": "14.0.2",
-      "minimatch": "11.0.1"
-    }
+      "glob": "14.0.8",
+      "minimatch": "11.0.12"
+    },
+    "ws@8": "8.23.1"
   },
   "private": true
 }
