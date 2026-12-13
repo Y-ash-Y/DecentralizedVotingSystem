@@ -1,4 +1,4 @@
-# Dependency verification — November 2026
+# Dependency verification — December 2026
 
 CI runs [Build & Tests](../.github/workflows/build-and-tests.yml) and
 [Dependency Audit](../.github/workflows/dependency-audit.yml) as separate
@@ -15,14 +15,31 @@ CI explicitly applies/verifies it after `npm ci --ignore-scripts`; contract
 `npm test` also applies it and runs 39 additional tooling regressions.
 
 - Hardhat 3.21.2, ethers plugin 4.2.2, Chai matchers 3.0.13 and Mocha plugin 4.0.1.
-- Mocha 12.0.3, with scoped `glob` 14.0.2 and `minimatch` 11.0.1 security overrides.
-- Vite 8.3.5 and Vitest 4.1.12, with refreshed compatible transitive lock entries.
+- Mocha 12.0.3, with scoped `glob` 14.0.8 and `minimatch` 11.0.12 overrides.
+- Both packages override `ws@8` to 8.23.1. This replaces the older exact pin in
+  ethers and deduplicates the copies used by Hardhat and jsdom. Review the
+  overrides when ethers updates its pin.
+- Vite 8.3.5 and Vitest 4.1.12.
 
 The two npm projects retain separate lockfiles. Solidity 0.8.20, compiler
 settings, contract source, ABI source, deployment configuration and credentials
 are not changed by this update. The Mocha overrides intentionally cross its
 declared glob/minimatch major ranges and require the project's full regression
-checks; remove/review them when upstream supports the patched versions directly.
+checks. Review them when upstream supports the patched versions directly.
+
+## Audit results on 13 December 2026
+
+With npm 11.12.1, the same strict audit on the previous lockfiles
+(`d6849e9`) and the updated lockfiles gave these affected package counts.
+
+| Package tree | Previous | Updated |
+| --- | ---: | ---: |
+| Contract tooling | 10 | 6 |
+| Frontend | 2 | 0 |
+
+The updated audits no longer flagged `glob`, `minimatch` or `ws`. Counts include
+dependents of affected packages. Run `npm ls glob minimatch ws zod --all` in
+each package after installation to inspect the resolved versions.
 
 ## Open advisory
 
